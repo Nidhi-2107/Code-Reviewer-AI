@@ -12,7 +12,10 @@ const [review,setReview]=useState(`no review generated yet`)
 const [language, setLanguage] = useState("javascript");
 const getReview = async () => {
   try {
-    const response = await axios.post('http://localhost:3000/ai/get-response', {code});
+    const response = await axios.post(
+  `${import.meta.env.VITE_API_URL}/ai/get-response`,
+  { code }
+);
     setReview(response.data);
   } catch (error) {
     if (error.response?.status === 503) {
